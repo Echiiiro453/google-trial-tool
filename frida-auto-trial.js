@@ -97,7 +97,11 @@ Java.perform(function() {
         "g1.20tb.v2", "g1.play.2tb.ai.student", "g1.student.2tb.ai", "g1.play.student.2tb.ai",
         "g1.play.2tb.ai_promo", "g1.2tb.ai_promo",
         // SKUs extras (18m/15m/12m/Ultra/Helium/30GB/Descontos)
-        "g1.2tb.ai.18months_eft", "g1.2tb.ai.15months_eft", "g1.2tb.ai.12months_eft", "g1.2tb.ai.6months_eft", "g1.2tb.ai.3months_eft", "g1.2tb.ai.2months_eft",
+        "g1.2tb.ai.18months_eft", "g1.2tb.ai.18months_eft.2", "g1.2tb.ai.18months_eft.3",
+        "g1.2tb.ai.15months_eft", "g1.2tb.ai.15months_eft.2", "g1.2tb.ai.15months_eft.3",
+        "g1.2tb.ai.12months_eft", "g1.2tb.ai.12months_eft.2", "g1.2tb.ai.12months_eft.3",
+        "g1.2tb.ai.6months_eft", "g1.2tb.ai.6months_eft.2", "g1.2tb.ai.6months_eft.3",
+        "g1.2tb.ai.3months_eft", "g1.2tb.ai.2months_eft",
         "g1.2tb.ai.12months_ip_75p", "g1.2tb.ai.12months_ip_90p", "g1.2tb.ai.2months_ip_50p", "g1.2tb.ai.3months_ip_50p",
         "g1.20tb.1month_eft.acq", "g1.ai.ultra.1month_eft.acq", "g1.20tb.3months_ip_90p.acq", "g1.ai.ultra.3months_ip_90p.acq",
         "g1.20tb.3months_ip_90p", "g1.20tb.3months_ip_80p", "g1.ai.ultra.3months_ip_75p.acq",
