@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Google One / AI Trial Offer Injector",
+  "version": "1.0.0",
+  "description": "Injeta offerToken de avaliações/descontos diretamente no fluxo oficial de checkout de one.google.com.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://one.google.com/*",
+    "https://tokenized.play.google.com/*",
+    "https://play.google.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Google One Offer Injector"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://one.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": ["https://one.google.com/*"],
+      "js": ["inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false
+    },
+    {
+      "matches": ["https://tokenized.play.google.com/*"],
+      "js": ["play_guard.js"],
+      "run_at": "document_idle",
+      "world": "MAIN",
+      "all_frames": true
+    }
+  ]
+}

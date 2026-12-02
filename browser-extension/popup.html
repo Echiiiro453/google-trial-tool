@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  body { width: 320px; margin: 0; padding: 14px; font: 13px/1.4 system-ui, sans-serif; background: #0f1117; color: #e6edf3; }
+  h1 { font-size: 14px; margin: 0 0 10px; }
+  label { display: block; margin-top: 10px; font-size: 12px; color: #8b949e; }
+  select, input, button { width: 100%; box-sizing: border-box; margin-top: 4px; padding: 7px 9px; border-radius: 6px; border: 1px solid #30363d; background: #161b22; color: #e6edf3; }
+  button { margin-top: 12px; background: #2f81f7; border: 0; font-weight: 600; cursor: pointer; }
+  button:hover { background: #388bfd; }
+  .custom { display: none; }
+  .custom.show { display: block; }
+  .status { margin-top: 10px; font-size: 12px; color: #7ee787; }
+</style>
+</head>
+<body>
+  <h1>Google One Offer Injector</h1>
+  <label for="layer">Oferta / Modo</label>
+  <select id="layer">
+    <option value="12m">Pro 12 meses grátis (subs_variant)</option>
+    <option value="6m_ss">Pro 6 meses grátis SS (subs_variant)</option>
+    <option value="6m">Pro 6 meses grátis (subs_variant)</option>
+    <option value="6m_2">Pro 6 meses grátis #2 (subs_variant)</option>
+    <option value="12m_alt">Pro 12 meses grátis (12months_eft)</option>
+    <option value="pro75">Pro 75% OFF 12 meses (ip_75p)</option>
+    <option value="custom">Custom (SKU + offerToken)</option>
+    <option value="off">Desativado</option>
+  </select>
+
+  <div id="customBox" class="custom">
+    <label for="cSku">Product ID (SKU)</label>
+    <input id="cSku" placeholder="ex: g1.2tb.ai.18months_eft">
+    <label for="cTok">offerToken</label>
+    <input id="cTok" placeholder="Cole o offerToken do --export">
+  </div>
+
+  <button id="save">Aplicar em one.google.com</button>
+  <div id="status" class="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
