@@ -3,7 +3,6 @@
   window.__GAPT_HOOKED = true;
 
   const PREFIX = "subs:com.google.android.apps.subscriptions.red:";
-  const YT_FREE_TOK = "AVbCH/eW4Nfp8KBl0zlm7x9PhaiCvpnqwUuL2D8NFPBQgmM9+HuYS1h2xH5lLWU/BsBj775LK5GqK8UHKqoSzhDDz+PqP3paNesqLU0r9i6XCrYa";
 
   const PRESETS = {
     "12m": {
@@ -58,8 +57,7 @@
       name: "gapt_" + layer,
       label: p.label,
       full_items: [
-        [[PREFIX + p.sku, 21], null, null, null, 1, [p.token]],
-        [[PREFIX + "g1.youtube_premium_individual_add_on", 21], null, null, null, 1, [YT_FREE_TOK]]
+        [[PREFIX + p.sku, 21], null, null, null, 1, [p.token]]
       ],
       ear8: null
     };
@@ -149,10 +147,32 @@
   const origSend = XMLHttpRequest.prototype.send;
   XMLHttpRequest.prototype.send = function (body) {
     try {
-      if (typeof body === "string" && body.includes("Ngbm")) body = rewriteFreq(body);
+      if (typeof body === "string" && body.includes("Ngbm")) {
+        const nextBody = rewriteFreq(body);
+        if (nextBody !== body) {
+          body = nextBody;
+          showBadge("Injector: Ngbm reescrito (" + currentTest.label + ")", "#133a1f");
+        }
+      }
     } catch (e) {}
     return origSend.call(this, body);
   };
+
+  if (typeof window.fetch === "function") {
+    const origFetch = window.fetch;
+    window.fetch = function (input, init) {
+      try {
+        if (init && typeof init.body === "string" && init.body.includes("Ngbm")) {
+          const nextBody = rewriteFreq(init.body);
+          if (nextBody !== init.body) {
+            init = Object.assign({}, init, { body: nextBody });
+            showBadge("Injector: fetch Ngbm reescrito (" + currentTest.label + ")", "#133a1f");
+          }
+        }
+      } catch (e) {}
+      return origFetch.call(this, input, init);
+    };
+  }
 
   function rewriteUrl(val) {
     const s = String(val || "");
@@ -179,6 +199,7 @@
       else if (subId) ear[8] = [null, mode, null, null, null, [subId]];
       ear[24] = null;
       u.searchParams.set("ear", JSON.stringify(ear));
+      showBadge("Injector: checkout reescrito (" + currentTest.label + ")", "#133a1f");
       return u.toString();
     } catch (e) {
       return val;
